@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234701-99BB-BresarHedzetHerrmanCyclePathPercolation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact 2-neighbor bootstrap percolation number $m(C_n\\times P_m,2)$ of the direct product of an $n$-vertex cycle and an $m$-vertex path. Is the following formula valid for all integers $n\\ge 3$ and $m\\ge 1$?\n\n$$m(C_n\\times P_m,2)=n.$$\n\nProposition 3.3 gives the upper bound $n$. The authors note that equality holds when $m=2$ and identify $n,m\\ge 3$ as the remaining range. When $m=1$, the direct product has no edges and all $n$ vertices must be infected initially.",
+          "title": "Two-neighbor bootstrap percolation in a cycle–path direct product (Brešar–Hedžet–Herrman, Problem 5)",
+          "value": "The formula determines the minimum initial infection size in every direct product of a cycle and a path, including those products that are disconnected. It also gives the P₃-hull number of these graphs."
+        },
+        "zh": {
+          "statement": "确定含 $n$ 个顶点的圈与含 $m$ 个顶点的路的直积的 2-邻居自助渗流数 $m(C_n\\times P_m,2)$。对所有整数 $n\\ge 3$、$m\\ge 1$，下列公式是否成立？\n\n$$m(C_n\\times P_m,2)=n.$$\n\n命题 3.3 给出上界 $n$。作者指出 $m=2$ 时等号成立，尚待解决的是 $n,m\\ge 3$ 的情形。当 $m=1$ 时，直积没有边，全部 $n$ 个顶点必须在初始时感染。",
+          "title": "Brešar、Hedžet 与 Herrman 的问题 5（圈与路直积的 2-邻居自助渗流数）",
+          "value": "该公式确定圈与路的所有直积图的最小初始感染数，涵盖直积图不连通的情形。这同时给出这些图的 P₃-凸包数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boštjan Brešar",
+          "Jaka Hedžet",
+          "Rebekah Herrman"
+        ],
+        "locator": "§6, printed and PDF p. 19, Problem 5 (“Determine m(Cₙ × Pₘ, 2).”) and the immediately following paragraph. Proposition 3.3, pp. 4–5, gives the upper bound. The authors identify n ≥ 3, m ≥ 3 as the remaining range. 第 6 节，印刷页与 PDF 页均为第 19 页，问题 5（“Determine m(Cₙ × Pₘ, 2).”）及紧随其后的段落。第 4–5 页命题 3.3 给出上界。作者指出尚待解决的范围为 n ≥ 3、m ≥ 3。",
+        "path": "README.md",
+        "prior_credit": "Brešar, Hedžet and Herrman prove the upper bound in Proposition 3.3 and discuss equality for m = 2 in §6. TrureTuring contributors establish the exact formula for all n ≥ 3 and m ≥ 1 in D5.S3.StatisticalMechanics.Percolation.DirectProductCyclePathBootstrap.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "65d613200deeecc07f39d72c04facac88e70b347",
+        "sha256": "6aecce35f48866ce6bb236a9de517df939c3332218b4083036240f03d938ec79"
+      },
+      "state": "preparing",
+      "target_digest": "e9b8a4955bec01ae5c81e7575dd39afb8f16548e17c74f6e68dfd9b7cd23b0be"
+    }
+  }
 }
