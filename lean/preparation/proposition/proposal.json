@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C_n$ and $P_m$ be the finite simple cycle and path on $n\\ge 3$ and $m\\ge 1$ vertices respectively.",
+      "id": "cycle-path-domain",
+      "lean_fragment": "  ∀ n m : ℕ, 3 ≤ n → 1 ≤ m →\n    BresarCyclePathBootstrap.percolationNumber\n      (BresarCyclePathBootstrap.dirProd (SimpleGraph.cycleGraph n) (SimpleGraph.pathGraph m)) 2 = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The direct product $G\\times H$ has vertex set $V(G)\\times V(H)$ and $(g,h)$ is adjacent to $(g',h')$ if and only if $g$ is adjacent to $g'$ in $G$ and $h$ is adjacent to $h'$ in $H$.",
+      "id": "direct-product",
+      "lean_fragment": "def BresarCyclePathBootstrap.dirProd {α β : Type} (G : SimpleGraph α)\n    (H : SimpleGraph β) : SimpleGraph (α × β) where\n  Adj x y := G.Adj x.1 y.1 ∧ H.Adj x.2 y.2\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => G.irrefl h.1⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite graph $G$, start from a nonempty infected set $A_0\\subseteq V(G)$ and update simultaneously by\n\n$$A_{t+1}=A_t\\cup\\{v\\in V(G):|N_G(v)\\cap A_t|\\ge 2\\}.$$",
+      "id": "simultaneous-infection",
+      "lean_fragment": "def BresarCyclePathBootstrap.step {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ) (A : Finset V) :\n    Finset V :=\n  A ∪ univ.filter fun v => r ≤ (G.neighborFinset v ∩ A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $N_G(v)$ denotes the set of neighbors of $v$. The initial set percolates if $A_t=V(G)$ for some $t\\ge 0$.",
+      "id": "finite-round-propagation",
+      "lean_fragment": "def BresarCyclePathBootstrap.Percolates {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ) (A : Finset V) : Prop :=\n  ∃ t : ℕ, (BresarCyclePathBootstrap.step G r)^[t] A = univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $m(G,2)$ is the minimum of $|A_0|$ over all such percolating sets.",
+      "id": "minimum-percolating-size",
+      "lean_fragment": "noncomputable def BresarCyclePathBootstrap.percolationNumber {V : Type}\n    [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (r : ℕ) : ℕ :=\n  sInf {k | ∃ A : Finset V, A.Nonempty ∧ A.card = k ∧\n    BresarCyclePathBootstrap.Percolates G r A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the exact 2-neighbor bootstrap percolation number $m(C_n\\times P_m,2)$ of the direct product of an $n$-vertex cycle and an $m$-vertex path. Is the following formula valid for all integers $n\\ge 3$ and $m\\ge 1$?\n\n$$m(C_n\\times P_m,2)=n.$$\n\nProposition 3.3 gives the upper bound $n$. The authors note that equality holds when $m=2$ and identify $n,m\\ge 3$ as the remaining range. When $m=1$, the direct product has no edges and all $n$ vertices must be infected initially.",
+      "id": "exact-value",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 3 ≤ n → 1 ≤ m →\n    BresarCyclePathBootstrap.percolationNumber\n      (BresarCyclePathBootstrap.dirProd (SimpleGraph.cycleGraph n) (SimpleGraph.pathGraph m)) 2 = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65d613200deeecc07f39d72c04facac88e70b347",
+  "reading": {
+    "en": {
+      "contribution": "The formalized equality covers every n ≥ 3 and m ≥ 1. It requires attainment at size n and a matching lower bound for every percolating set, including when the product is disconnected.",
+      "credit": "Boštjan Brešar, Jaka Hedžet and Rebekah Herrman posed Problem 5 on page 19 of arXiv:2403.10957v1, established the upper bound in Proposition 3.3 and explained equality for m = 2. The TrureTuring contributors proved the full equality in DirectProductCyclePathBootstrap.result at b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Section 6 moves from products of two paths to products of a cycle and a path. The exact two-neighbor threshold gives the minimum number of seeds for infection of every vertex and, equivalently, the P₃-hull number.",
+      "statement": "Determine the exact 2-neighbor bootstrap percolation number $m(C_n\\times P_m,2)$ of the direct product of an $n$-vertex cycle and an $m$-vertex path. Is the following formula valid for all integers $n\\ge 3$ and $m\\ge 1$?\n\n$$m(C_n\\times P_m,2)=n.$$\n\nProposition 3.3 gives the upper bound $n$. The authors note that equality holds when $m=2$ and identify $n,m\\ge 3$ as the remaining range. When $m=1$, the direct product has no edges and all $n$ vertices must be infected initially.",
+      "title": "Two-neighbor bootstrap percolation in a cycle–path direct product (Brešar–Hedžet–Herrman, Problem 5)"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画全部 n ≥ 3、m ≥ 1 的情形。等式要求存在大小为 n 的渗流集，同时每个渗流集的大小都至少为 n，涵盖直积不连通的情形。",
+      "credit": "Boštjan Brešar、Jaka Hedžet 与 Rebekah Herrman 在 arXiv:2403.10957v1 第 19 页提出问题 5，以命题 3.3 给出上界并说明 m = 2 时等号成立。TrureTuring 贡献者在提交 b253d330cf4d798996da941c53ba792e34f46e40 的 DirectProductCyclePathBootstrap.result 中证明完整等式。",
+      "motivation": "论文第 6 节把两条路的直积问题推进到圈与路的直积。精确渗流数给出感染整张图所需的最少初始顶点数，也就是该图的 P₃-凸包数。",
+      "statement": "确定含 $n$ 个顶点的圈与含 $m$ 个顶点的路的直积的 2-邻居自助渗流数 $m(C_n\\times P_m,2)$。对所有整数 $n\\ge 3$、$m\\ge 1$，下列公式是否成立？\n\n$$m(C_n\\times P_m,2)=n.$$\n\n命题 3.3 给出上界 $n$。作者指出 $m=2$ 时等号成立，尚待解决的是 $n,m\\ge 3$ 的情形。当 $m=1$ 时，直积没有边，全部 $n$ 个顶点必须在初始时感染。",
+      "title": "Brešar、Hedžet 与 Herrman 的问题 5（圈与路直积的 2-邻居自助渗流数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234701-99BB-BresarHedzetHerrmanCyclePathPercolation",
+  "review_scope": {
+    "boundary_cases": "The cycle starts at n = 3. For m = 1 the product has n isolated vertices. For m = 2 the paper describes a cycle of length 2n when n is odd and two n-cycles when n is even. The equality covers both parities and the remaining m ≥ 3 range.",
+    "correspondence": {
+      "conclusion": "The minimum initial size is exactly n for every admissible pair. Over the nonempty size set in ℕ, this equality entails a size-n witness and a lower bound of n for each percolating set.",
+      "correspondence": "The README at the frozen source revision states the same guarded equality. Target.lean translates the product, synchronous step, iterated propagation, and minimum into SimpleGraph adjacency, Finset update, finite iteration and a natural infimum.",
+      "definitions": "The graph uses the Cartesian vertex set and adjacency in both factors. The threshold-two process retains the current infected set and synchronously adds every vertex with at least two infected neighbors. The minimum ranges over nonempty sets that eventually infect every vertex.",
+      "hypotheses": "The frozen proposition universally quantifies the two natural vertex counts with 3 ≤ n and 1 ≤ m. The factors are finite simple graphs. Product connectivity and parity are unrestricted.",
+      "reviewer": "site-review-q_4do2SyyOAB7kj9YvvkueAuNqZIyhWjqk_MN2k0uU4",
+      "scope": "The paper isolates n,m ≥ 3 after settling m = 2. The portal target presents the full cycle–path family with the elementary edgeless m = 1 case included. It registers Problem 5 as originally open in that preprint, with the full formal resolution attributed to TrureTuring.",
+      "source_statement": "Problem 5 in §6 of arXiv:2403.10957v1 asks to determine m(Cₙ × Pₘ, 2). The next paragraph gives an upper bound n by Proposition 3.3, reports equality in small examples, establishes the m = 2 case and isolates n,m ≥ 3 as the remaining range."
+    },
+    "dependencies": "Target.lean imports only Mathlib. The source target depends on the standard finite simple cycle and path, finite neighbor sets and natural infimum. The separate solution cites a fixed TrureTuring result with the same definitions and domain.",
+    "domains": "n and m are vertex counts in ℕ. The product has vertex type Fin n × Fin m and time ranges over ℕ, including zero. Initial infected sets are finite subsets of that product.",
+    "nonvacuity": "The length guards make the product vertex set nonempty. The full vertex set percolates at time zero, so a candidate size exists and the natural infimum is an attained minimum. The positivity of the threshold makes an empty initial set stationary.",
+    "preparer": "site-publication-65d613200deeecc07f39d72c04facac88e70b347",
+    "reviewer": "site-review-q_4do2SyyOAB7kj9YvvkueAuNqZIyhWjqk_MN2k0uU4",
+    "source_sha256": "6aecce35f48866ce6bb236a9de517df939c3332218b4083036240f03d938ec79",
+    "target_digest": "e9b8a4955bec01ae5c81e7575dd39afb8f16548e17c74f6e68dfd9b7cd23b0be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boštjan Brešar",
+      "Jaka Hedžet",
+      "Rebekah Herrman"
+    ],
+    "locator": "§6, printed and PDF p. 19, Problem 5 (“Determine m(Cₙ × Pₘ, 2).”) and the immediately following paragraph. Proposition 3.3, pp. 4–5, gives the upper bound. The authors identify n ≥ 3, m ≥ 3 as the remaining range. 第 6 节，印刷页与 PDF 页均为第 19 页，问题 5（“Determine m(Cₙ × Pₘ, 2).”）及紧随其后的段落。第 4–5 页命题 3.3 给出上界。作者指出尚待解决的范围为 n ≥ 3、m ≥ 3。",
+    "path": "README.md",
+    "prior_credit": "Brešar, Hedžet and Herrman prove the upper bound in Proposition 3.3 and discuss equality for m = 2 in §6. TrureTuring contributors establish the exact formula for all n ≥ 3 and m ≥ 1 in D5.S3.StatisticalMechanics.Percolation.DirectProductCyclePathBootstrap.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "65d613200deeecc07f39d72c04facac88e70b347",
+    "sha256": "6aecce35f48866ce6bb236a9de517df939c3332218b4083036240f03d938ec79"
+  },
+  "source_digest": "6aecce35f48866ce6bb236a9de517df939c3332218b4083036240f03d938ec79",
+  "sources": {
+    "README.md": {
+      "sha256": "6aecce35f48866ce6bb236a9de517df939c3332218b4083036240f03d938ec79"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.DoubleCounting\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\n\nopen Finset\n\n/-- The direct product of graphs has an edge exactly when both factors have an edge. -/\ndef BresarCyclePathBootstrap.dirProd {α β : Type} (G : SimpleGraph α)\n    (H : SimpleGraph β) : SimpleGraph (α × β) where\n  Adj x y := G.Adj x.1 y.1 ∧ H.Adj x.2 y.2\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => G.irrefl h.1⟩\n\ninstance BresarCyclePathBootstrap.instDecidableDirProd {α β : Type}\n    (G : SimpleGraph α) (H : SimpleGraph β) [DecidableRel G.Adj]\n    [DecidableRel H.Adj] :\n    DecidableRel (BresarCyclePathBootstrap.dirProd G H).Adj :=\n  fun x y => inferInstanceAs (Decidable (G.Adj x.1 y.1 ∧ H.Adj x.2 y.2))\n\ninstance BresarCyclePathBootstrap.instDecidablePath (m : ℕ) :\n    DecidableRel (SimpleGraph.pathGraph m).Adj :=\n  fun _ _ => decidable_of_iff _ SimpleGraph.pathGraph_adj.symm\n\n/-- One simultaneous round of r-neighbor bootstrap percolation. -/\ndef BresarCyclePathBootstrap.step {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ) (A : Finset V) :\n    Finset V :=\n  A ∪ univ.filter fun v => r ≤ (G.neighborFinset v ∩ A).card\n\n/-- The set A percolates if some finite number of rounds infects every vertex. -/\ndef BresarCyclePathBootstrap.Percolates {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ) (A : Finset V) : Prop :=\n  ∃ t : ℕ, (BresarCyclePathBootstrap.step G r)^[t] A = univ\n\n/-- The least cardinality of a nonempty percolating set. -/\nnoncomputable def BresarCyclePathBootstrap.percolationNumber {V : Type}\n    [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (r : ℕ) : ℕ :=\n  sInf {k | ∃ A : Finset V, A.Nonempty ∧ A.card = k ∧\n    BresarCyclePathBootstrap.Percolates G r A}\n\n/-- The exact 2-neighbor bootstrap percolation number of the cycle-path direct product. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 3 ≤ n → 1 ≤ m →\n    BresarCyclePathBootstrap.percolationNumber\n      (BresarCyclePathBootstrap.dirProd (SimpleGraph.cycleGraph n) (SimpleGraph.pathGraph m)) 2 = n\n",
+    "state": "preparing",
+    "target_digest": "e9b8a4955bec01ae5c81e7575dd39afb8f16548e17c74f6e68dfd9b7cd23b0be"
+  },
+  "target_id": "proposition"
+}

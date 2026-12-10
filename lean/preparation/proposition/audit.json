@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The triangle and the one-vertex path are included. The two-vertex path and all m ≥ 3 also lie in the quantified range.",
+      "clause": "cycle-path-domain",
+      "conclusion": "Every admissible ordered pair is carried into the same threshold-two formula on its cycle–path direct product.",
+      "definitions": "SimpleGraph.cycleGraph n and SimpleGraph.pathGraph m use Fin n and Fin m as vertex types, so the parameters count vertices.",
+      "dependencies": "The Lean target uses Mathlib cycleGraph and pathGraph. Section 6 Problem 5 identifies precisely these two ordered factors.",
+      "hypotheses": "The guards 3 ≤ n and 1 ≤ m are the sizes stated in the frozen assumptions and impose no parity or product connectivity condition.",
+      "nonvacuity": "The pair n = 3 and m = 1 meets the guards and has three vertices in the product, so the guarded domain is inhabited.",
+      "quantifiers": "Every natural n and m is quantified before the two vertex-count guards are applied.",
+      "scope_and_credit": "The paper isolates n,m ≥ 3 after m = 2. The additional m = 1 endpoint follows directly from the isolated-vertex product and is recorded in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-vertex path has no edge and therefore yields a product with no adjacency. Disconnected direct products remain in scope.",
+      "clause": "direct-product",
+      "conclusion": "A pair is adjacent exactly when both of its corresponding coordinate pairs are adjacent in the respective factors.",
+      "definitions": "The vertex type is α × β and the adjacency field is the conjunction G.Adj x.1 y.1 ∧ H.Adj x.2 y.2, matching §1.",
+      "dependencies": "SimpleGraph supplies the adjacency relation and its symmetry and irreflexivity. The local instance decides the conjunction.",
+      "hypotheses": "The factors are simple graphs. Symmetry follows componentwise and irreflexivity follows from irreflexivity in the first factor.",
+      "nonvacuity": "Every pair of factor vertices gives a product vertex. An admissible cycle and path have at least one such pair.",
+      "quantifiers": "Adjacency is evaluated for every pair of vertices x and y in the product of the two vertex types.",
+      "scope_and_credit": "The conjunction and the product vertex set come from the direct product definition in §1, page 2, of the three authors’ preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex outside A stays uninfected. With the full vertex set already infected the same update leaves it full.",
+      "clause": "simultaneous-infection",
+      "conclusion": "The next round includes precisely the previously infected vertices and those with at least two neighbors infected in the current round.",
+      "definitions": "The union with A preserves infection, and neighborFinset v ∩ A counts each infected neighbor once before the threshold test.",
+      "dependencies": "The Lean definition uses Finset union, univ, filter and neighborFinset with decidable equality and adjacency.",
+      "hypotheses": "A is a finite vertex set in a finite simple graph. The frozen process starts with a nonempty set, as enforced at the minimum.",
+      "nonvacuity": "The update is defined at every finite infected set, and the full set is a fixed point for every threshold.",
+      "quantifiers": "The filter tests every vertex against the same current infected set A on each iteration. The target fixes the threshold r at two.",
+      "scope_and_credit": "The recurrence in §2, page 3, has general threshold r. Its specialization to r = 2 and the shift from t−1,t to t,t+1 preserve the rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural time index includes zero. An isolated vertex must start infected to belong to the union of the successive sets.",
+      "clause": "finite-round-propagation",
+      "conclusion": "Reaching univ at some finite step is equivalent to the paper’s condition that the union over all rounds is the whole vertex set.",
+      "definitions": "The iterate of step G r on A corresponds to the infected set A_t, and univ represents the entire finite vertex set.",
+      "dependencies": "Lean natural iteration represents the discrete rounds, and the update’s union and finite vertex type justify the union characterization.",
+      "hypotheses": "Finiteness and the inclusion of A in each next infected set ensure a finite step after every vertex has joined the union.",
+      "nonvacuity": "With A = univ, taking t = 0 witnesses propagation, so admissible products always admit an initial percolating set.",
+      "quantifiers": "The target definition quantifies existentially over a natural number of synchronous steps and requires equality with all vertices.",
+      "scope_and_credit": "Section 1 describes eventual infection and §2 defines it by the union of the infected sets. The frozen target preserves that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 1, only the full set percolates because the graph has no edges, so the minimum there is the full vertex count n.",
+      "clause": "minimum-percolating-size",
+      "conclusion": "The resulting value is the least cardinality achievable by a percolating initial set. It is attained and bounds every feasible size below.",
+      "definitions": "On a nonempty set of natural cardinalities, sInf agrees with min. A.Nonempty makes the admissible starting sets explicit.",
+      "dependencies": "The construction uses natural infimum, finite-set cardinality and the stated finite-round Percolates predicate.",
+      "hypotheses": "The graph has finitely many vertices and an admissible cycle–path product is nonempty. The threshold is two in this target.",
+      "nonvacuity": "The guards yield a nonempty full vertex set with a zero-step percolation witness. Hence the infimum is taken over an inhabited set of sizes.",
+      "quantifiers": "The infimum ranges over natural k with a witness A whose cardinality equals k, whose set is nonempty and which percolates.",
+      "scope_and_credit": "Section 1 starts from a nonempty infected set and §2 asks for the minimum. An empty start stays empty at threshold two on these nonempty graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript includes the isolated m = 1 case, the paper’s established m = 2 case and every pair in the remaining n,m ≥ 3 range.",
+      "clause": "exact-value",
+      "conclusion": "The displayed equality has the positive direction and requires both an attainable percolating size n and a lower bound n for every percolating set.",
+      "definitions": "The target applies percolationNumber to dirProd of the named cycle and path graphs at numerical threshold two.",
+      "dependencies": "The frozen statement uses the Mathlib graph constructions and local definitions. The cited TrureTuring result declares the identical equality after unfolding those paired definitions.",
+      "hypotheses": "The equality uses only n ≥ 3 and m ≥ 1. The upper bound from Proposition 3.3 applies because the cycle has minimum degree two and the path is connected.",
+      "nonvacuity": "The full vertex set already percolates and makes the exact minimum meaningful. Proposition 3.3 moreover supplies an n-vertex percolating layer.",
+      "quantifiers": "The reachable minimum is asserted equal to n for every natural pair n,m satisfying the two vertex-count guards.",
+      "scope_and_credit": "Problem 5 asks for the exact value and gives evidence for equality. The paper receives credit for the question, upper bound and m = 2 case, and the fixed TrureTuring result for the full equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2c3fc87adb20c130709d41cd3858e7f89d5de41eaa2470cf424135ccec7d092",
+  "repository": "lean4human/L4H-20261209-234701-99BB-BresarHedzetHerrmanCyclePathPercolation",
+  "reviewer_operation": "site-review-q_4do2SyyOAB7kj9YvvkueAuNqZIyhWjqk_MN2k0uU4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the target equality and its guards and explicitly requires both a size-n witness and the lower bound for all percolating sets. Its definitions agree with arXiv:2403.10957v1 §§1–2 and with the frozen Lean product, update, iteration and natural minimum. Section 6 Problem 5 asks for the exact value, with Proposition 3.3 supplying the upper bound and the following paragraph settling m = 2. The remaining n,m ≥ 3 range is fully included, and the edgeless one-vertex path case is accounted for by the same definitions. The pinned TrureTuring result proves the universal equality across that full domain.",
+  "source_digest": "6aecce35f48866ce6bb236a9de517df939c3332218b4083036240f03d938ec79",
+  "target_id": "proposition"
+}
