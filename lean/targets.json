@@ -24,6 +24,30 @@
           "value": "该公式确定圈与路的所有直积图的最小初始感染数，涵盖直积图不连通的情形。这同时给出这些图的 P₃-凸包数。"
         }
       },
+      "review": {
+        "boundary_cases": "The cycle starts at n = 3. For m = 1 the product has n isolated vertices. For m = 2 the paper describes a cycle of length 2n when n is odd and two n-cycles when n is even. The equality covers both parities and the remaining m ≥ 3 range.",
+        "correspondence": {
+          "conclusion": "The minimum initial size is exactly n for every admissible pair. Over the nonempty size set in ℕ, this equality entails a size-n witness and a lower bound of n for each percolating set.",
+          "correspondence": "The README at the frozen source revision states the same guarded equality. Target.lean translates the product, synchronous step, iterated propagation, and minimum into SimpleGraph adjacency, Finset update, finite iteration and a natural infimum.",
+          "definitions": "The graph uses the Cartesian vertex set and adjacency in both factors. The threshold-two process retains the current infected set and synchronously adds every vertex with at least two infected neighbors. The minimum ranges over nonempty sets that eventually infect every vertex.",
+          "hypotheses": "The frozen proposition universally quantifies the two natural vertex counts with 3 ≤ n and 1 ≤ m. The factors are finite simple graphs. Product connectivity and parity are unrestricted.",
+          "reviewer": "site-review-q_4do2SyyOAB7kj9YvvkueAuNqZIyhWjqk_MN2k0uU4",
+          "scope": "The paper isolates n,m ≥ 3 after settling m = 2. The portal target presents the full cycle–path family with the elementary edgeless m = 1 case included. It registers Problem 5 as originally open in that preprint, with the full formal resolution attributed to TrureTuring.",
+          "source_statement": "Problem 5 in §6 of arXiv:2403.10957v1 asks to determine m(Cₙ × Pₘ, 2). The next paragraph gives an upper bound n by Proposition 3.3, reports equality in small examples, establishes the m = 2 case and isolates n,m ≥ 3 as the remaining range."
+        },
+        "dependencies": "Target.lean imports only Mathlib. The source target depends on the standard finite simple cycle and path, finite neighbor sets and natural infimum. The separate solution cites a fixed TrureTuring result with the same definitions and domain.",
+        "domains": "n and m are vertex counts in ℕ. The product has vertex type Fin n × Fin m and time ranges over ℕ, including zero. Initial infected sets are finite subsets of that product.",
+        "evidence": {
+          "audit_sha256": "cc0f4c1c07c165e09ad928d8252869fef0e9737a8209f77233c174930fed0478",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2c3fc87adb20c130709d41cd3858e7f89d5de41eaa2470cf424135ccec7d092"
+        },
+        "nonvacuity": "The length guards make the product vertex set nonempty. The full vertex set percolates at time zero, so a candidate size exists and the natural infimum is an attained minimum. The positivity of the threshold makes an empty initial set stationary.",
+        "preparer": "site-publication-65d613200deeecc07f39d72c04facac88e70b347",
+        "reviewer": "site-review-q_4do2SyyOAB7kj9YvvkueAuNqZIyhWjqk_MN2k0uU4",
+        "source_sha256": "6aecce35f48866ce6bb236a9de517df939c3332218b4083036240f03d938ec79",
+        "target_digest": "e9b8a4955bec01ae5c81e7575dd39afb8f16548e17c74f6e68dfd9b7cd23b0be"
+      },
       "source": {
         "authors": [
           "Boštjan Brešar",
@@ -36,7 +60,7 @@
         "revision": "65d613200deeecc07f39d72c04facac88e70b347",
         "sha256": "6aecce35f48866ce6bb236a9de517df939c3332218b4083036240f03d938ec79"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9b8a4955bec01ae5c81e7575dd39afb8f16548e17c74f6e68dfd9b7cd23b0be"
     }
   }
